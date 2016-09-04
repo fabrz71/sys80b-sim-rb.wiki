@@ -1,6 +1,6 @@
 # Welcome to the SYS80b SIM PRB wiki!
 
-This software is part of a project for a replacement of the control board of some pinballs of 80s, namely the _**Gottlieb**_ Pinballs based on the **[System 80/B](http://www.pinwiki.com/wiki/index.php?title=Gottlieb_System_80)** platform ("Sys80b" for short).
+This software is part of a project for a replacement control board of some pinballs of 80s, namely the _**Gottlieb**_ Pinballs based on the **[System 80/B](http://www.pinwiki.com/wiki/index.php?title=Gottlieb_System_80)** platform ("Sys80b" for short).
 
 In that context, the development of easy-to-mount, versatile and cheap pinball replacement boards (PRB), based on modern electronic ICs, has its appeal in the perspective of keeping alive the soul of such fascinating machines. 
 **Sys80b “SIM” PRB** would be a nice, cheap replacement of the original Sys80b main board based on SIMulation approach. The main features of the SIM board should be:
