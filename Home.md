@@ -10,8 +10,12 @@ The development of easy-to-mount, versatile and cheap pinball replacement boards
 * customizable game-specific simulation software, relying on predisposed API
 * settings, non-volatile data and log files stored on removable SD card
 
-The hardware prototyping card choosen for the project was the tiny but powerful, Arduino compatible, **[Teensy 3.1](https://www.pjrc.com/teensy/teensy31.html)**,  with an ARM Cortex-M4 CPU @ 72 Mhz. Despite the power similar of that of Arduino Due, the board has much less I/O lines than the Arduino Due. Like the Due, the Teensy board works at 3.3 Volt but is 5 Volt tolerant on its inputs. You can find the PCB board desing [here](https://easyeda.com/fabvolpi/Sys80b_SIM_PRB-v82kewO60).
+The hardware prototyping card choosen for the project was the tiny but powerful, Arduino compatible, **[Teensy 4.0](https://www.pjrc.com/store/teensy40.html)**,  with an ARM Cortex-M7 CPU @ 600 Mhz. It operates at 3.3 Volt and requires level-shifting circuitry to connect with 5V Sys80b interface. You can find the PCB board design [here](https://easyeda.com/fabvolpi/sys80b-sim-prb-rev2).
 
-The software for Teensy 3.x board has been written with **[Arduino IDE](https://www.arduino.cc/en/Main/Software)** in **C/C++ language** and is composed by several modules of different abstraction level and for specific functions.
+The software for Teensy 4.0 board has been written in **C++** language within MS **Visual Studio** environment with **[Visual Micro](https://www.visualmicro.com/)** extension which lays itself on **[Arduino IDE](https://www.arduino.cc/en/Main/Software)** in integrated by **[Teensyduino](https://www.pjrc.com/teensy/teensyduino.html)** software libraries.
 
-Modules are linked together as “header” files (with “.h” extension) which are called by the main C source file named sys80_prb.c . This is the only way I found at first to approach project complexity, creating several specific source files that are not simple header files but modules containing complete variables and functions definitions and c++ object classes.
+The code may seem quite over-spreaded in many modules. That layout is due to my following intents:
+- separate as more as possible generic Pinball entities from specific objects related to the particular Pinball system and specific game, taking advantage of C++ Language inheritance feature
+- Separate low-level objects from higher-level ones, i.e. "lamps" from "lights" from higher level "lightgroups" / "lightsets" objects
+- build a collection of simple and readable classes as possible
+- create possibly reusable software modules in the view of future developement of other Pinball-systems replacement PCB (beyond Sys80b)
